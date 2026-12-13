@@ -38,7 +38,7 @@ export const NoteFromUs: React.FC = () => {
           <span className="block font-cormorant italic normal-case tracking-normal text-lg sm:text-xl text-[#555]">
             together with
           </span>
-          Mr. Nimal &amp; Mrs. Mallika
+          The Late Mr. Peiris &amp; <span className="whitespace-nowrap">Mrs. Mallika</span>
         </p>
 
         <p className="mt-7 font-cormorant text-lg sm:text-xl leading-relaxed text-[#2A2A2A]">

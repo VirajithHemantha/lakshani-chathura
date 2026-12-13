@@ -44,7 +44,7 @@ export const Celebration: React.FC = () => {
           >
             {/* Inner arch line */}
             <div className="rounded-t-full border border-[#A68846]/30 bg-[#FBF8F3]/55 backdrop-blur-[1px] px-6 pt-20 pb-10 flex flex-col items-center text-center text-[#1A1A1A]">
-              <h3 className="uppercase tracking-[0.12em] text-[1.7rem] leading-tight text-[#8C6A2F]" style={{ fontFamily: "'Poiret One', cursive" }}>
+              <h3 className="uppercase tracking-[0.12em] text-[1.7rem] leading-tight text-[#8C6A2F]" style={{ fontFamily: "Cinzel, serif" }}>
                 {v.title}
               </h3>
               <div className="mt-4"><HeartDivider /></div>
@@ -60,19 +60,19 @@ export const Celebration: React.FC = () => {
                 }}
               />
 
-              <p className="mt-6 text-[1.15rem]" style={{ fontFamily: "Delius, cursive" }}>{v.time}</p>
+              <p className="mt-6 text-[1.15rem]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{v.time}</p>
               <span className="mt-5 h-px w-32 bg-[#A68846]/40" />
 
               <MapPin className="mt-5 w-6 h-6 text-[#A68846]" strokeWidth={1.5} />
-              <p className="mt-3 font-bold text-[1.35rem]" style={{ fontFamily: "Delius, cursive" }}>{v.place}</p>
-              <p className="mt-2 text-[1.1rem] text-[#555]" style={{ fontFamily: "Delius, cursive" }}>{v.area}</p>
+              <p className="mt-3 font-bold text-[1.35rem]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{v.place}</p>
+              <p className="mt-2 text-[1.1rem] text-[#555]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{v.area}</p>
 
               <a
                 href={v.map}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 inline-flex items-center gap-3 px-10 py-3.5 rounded-full border border-[#A68846] text-[#8C6A2F] text-[0.8rem] font-bold uppercase tracking-[0.2em] bg-[#FBF8F3]/80 hover:bg-[#A68846] hover:text-white transition-colors duration-300"
-                style={{ fontFamily: "Delius, cursive" }}
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
                 <MapPin className="w-4 h-4" strokeWidth={1.6} />
                 View Location

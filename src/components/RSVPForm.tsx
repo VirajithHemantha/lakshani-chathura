@@ -43,9 +43,9 @@ export const RSVPForm: React.FC = () => {
         <SectionHeading eyebrow="RSVP" title="Kindly Respond" className="mb-8" />
 
         <p className="font-cormorant italic text-xl sm:text-2xl text-[#3A3A3A]">
-          Lakshani – <a href="tel:+94770672075" className="underline decoration-[#A68846]/50">077 067 2075</a>
+          Lakshani – <a href="tel:+94770672075" className="whitespace-nowrap underline decoration-[#A68846]/50">077 067 2075</a>
           <span className="mx-2 text-[#A68846]">|</span>
-          Chathura – <a href="tel:+9471583390" className="underline decoration-[#A68846]/50">071 583 390</a>
+          Chathura – <a href="tel:+94715833900" className="whitespace-nowrap underline decoration-[#A68846]/50">071 583 3900</a>
         </p>
 
         <div className="mt-10 sm:mt-12">

@@ -66,12 +66,23 @@ function LandingPage() {
 
   return (
     <div className="relative min-h-screen font-sans selection:bg-[#A68846] selection:text-[#111111] overflow-x-hidden bg-transparent">
-      {/* Global Background Image */}
-      <img
-        src="/Elegant Sage and Gold Floral Invitation Frame (1).png"
-        alt="Background"
-        className="fixed top-0 left-0 w-screen h-screen object-cover -z-10"
-      />
+      {/* Global background: each half of the border image is pinned to its own side,
+          so the flowers are never cropped on phones or stretched on wide screens */}
+      <div aria-hidden="true" className="fixed inset-0 -z-10 bg-[#FEFEFE] pointer-events-none">
+        {(['left', 'right'] as const).map((side) => (
+          <div
+            key={side}
+            className="absolute inset-y-0"
+            style={{
+              [side]: 0,
+              width: 'min(50%, 29.28vh)', // half of the image's 941:1607 ratio
+              backgroundImage: 'url("/Elegant Golden Floral Side Borders.png")',
+              backgroundSize: '200% 100%',
+              backgroundPosition: `${side} top`,
+            }}
+          />
+        ))}
+      </div>
 
       <FloatingPetals />
 
