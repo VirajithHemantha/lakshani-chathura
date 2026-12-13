@@ -89,7 +89,7 @@ function LandingPage() {
       {/* Background Music */}
       <audio
         ref={audioRef}
-        src="/love-story.mp3"
+        src="/a-thousand-years.mp3"
         loop
       />
 
