@@ -8,7 +8,7 @@ const venues = [
     time: '4.00 PM',
     place: "St. Anthony's Shrine",
     area: 'Dalupotha',
-    image: '/WhatsApp Image 2026-12-07 at 09.41.20 (3).jpeg',
+    image: '/venue-church.jpg',
     map: 'https://maps.app.goo.gl/9pmMLNr4yzpfcmWm9',
   },
   {
@@ -16,7 +16,7 @@ const venues = [
     time: '6.30 PM Onwards',
     place: 'Maze – Glass House Venue',
     area: 'Colombo Main Road, Wennappuwa',
-    image: '/WhatsApp Image 2026-12-07 at 09.41.20.jpeg',
+    image: '/venue-maze.jpg',
     map: 'https://maps.app.goo.gl/frW2ESnMTDDmKwY66',
   },
 ];
@@ -53,11 +53,7 @@ export const Celebration: React.FC = () => {
                 src={v.image}
                 alt={`${v.place}, ${v.area}`}
                 loading="lazy"
-                className="mt-8 w-full max-w-[300px] aspect-[4/3] object-cover"
-                style={{
-                  WebkitMaskImage: 'radial-gradient(ellipse 72% 72% at center, #000 58%, transparent 100%)',
-                  maskImage: 'radial-gradient(ellipse 72% 72% at center, #000 58%, transparent 100%)',
-                }}
+                className="mt-8 w-full h-auto rounded-sm shadow-md"
               />
 
               <p className="mt-6 text-[1.15rem]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{v.time}</p>
