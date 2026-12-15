@@ -7,15 +7,17 @@ const venues = [
     title: 'Holy Matrimony',
     time: '4.00 PM',
     place: "St. Anthony's Shrine",
-    area: 'Dalupotha',
+    area: 'Dalupotha, Negombo',
+    nameStyle: { fontFamily: "'Cormorant Garamond', serif", fontStyle: 'italic', fontSize: '2rem' } as React.CSSProperties,
     image: '/venue-church.jpg',
     map: 'https://maps.app.goo.gl/9pmMLNr4yzpfcmWm9',
   },
   {
     title: 'Reception',
     time: '6.30 PM Onwards',
-    place: 'Maze – Glass House Venue',
-    area: 'Colombo Main Road, Wennappuwa',
+    place: 'MAZE',
+    area: 'Wennappuwa',
+    nameStyle: { fontFamily: "'Cormorant Garamond', serif", letterSpacing: '0.15em', fontSize: '2.2rem' } as React.CSSProperties,
     image: '/venue-maze.jpg',
     map: 'https://maps.app.goo.gl/frW2ESnMTDDmKwY66',
   },
@@ -49,19 +51,19 @@ export const Celebration: React.FC = () => {
               </h3>
               <div className="mt-4"><HeartDivider /></div>
 
+              <p className="mt-8 text-[#1A1A1A] leading-tight" style={v.nameStyle}>{v.place}</p>
+
               <img
                 src={v.image}
                 alt={`${v.place}, ${v.area}`}
                 loading="lazy"
-                className="mt-8 w-full h-auto rounded-sm shadow-md"
+                className="mt-4 w-full h-auto rounded-sm shadow-md"
               />
+
+              <p className="mt-4 italic text-[1.3rem] text-[#444]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{v.area}</p>
 
               <p className="mt-6 text-[1.15rem]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{v.time}</p>
               <span className="mt-5 h-px w-32 bg-[#A68846]/40" />
-
-              <MapPin className="mt-5 w-6 h-6 text-[#A68846]" strokeWidth={1.5} />
-              <p className="mt-3 font-bold text-[1.35rem]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{v.place}</p>
-              <p className="mt-2 text-[1.1rem] text-[#555]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{v.area}</p>
 
               <a
                 href={v.map}
