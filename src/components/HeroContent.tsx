@@ -164,7 +164,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
 
                 <motion.span
                   variants={fade}
-                  className="font-script text-gold-foil leading-[1.05] text-[clamp(3rem,17cqw,6.5rem)]"
+                  className="font-names text-gold-foil leading-[1.15] tracking-[0.04em] text-[clamp(2rem,11cqw,4.2rem)]"
                 >
                   Lakshani
                 </motion.span>
@@ -181,7 +181,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
 
                 <motion.span
                   variants={fade}
-                  className="font-script text-gold-foil leading-[1.05] text-[clamp(3rem,17cqw,6.5rem)]"
+                  className="font-names text-gold-foil leading-[1.15] tracking-[0.04em] text-[clamp(2rem,11cqw,4.2rem)]"
                 >
                   Chathura
                 </motion.span>
