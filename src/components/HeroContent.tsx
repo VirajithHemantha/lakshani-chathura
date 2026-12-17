@@ -166,7 +166,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
                   variants={fade}
                   className="font-names text-gold-foil leading-[1.15] tracking-[0.04em] text-[clamp(2rem,11cqw,4.2rem)]"
                 >
-                  Lakshani
+                  <span className="font-cinzel">L</span>akshani
                 </motion.span>
 
                 <motion.span

@@ -51,7 +51,7 @@ export const NoteFromUs: React.FC = () => {
           at the marriage of their children
         </p>
 
-        <p className="mt-6 font-names text-gold-foil text-4xl sm:text-5xl leading-[1.25]">Lakshani</p>
+        <p className="mt-6 font-names text-gold-foil text-4xl sm:text-5xl leading-[1.25]"><span className="font-cinzel">L</span>akshani</p>
         <p className="font-cormorant italic text-3xl sm:text-4xl leading-none">&amp;</p>
         <p className="font-names text-gold-foil text-4xl sm:text-5xl leading-[1.25]">Chathura</p>
 
