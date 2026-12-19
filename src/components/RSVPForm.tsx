@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { submitToGoogleSheet } from '../googleSheets';
+import { useGuestDisplayName } from '../guest';
 import { SectionHeading } from './Ornaments';
 
 export const RSVPForm: React.FC = () => {
-  const [searchParams] = useSearchParams();
-  const urlPrefix = searchParams.get('prefix');
-  const urlName = searchParams.get('name');
-  const initialName = urlName ? `${urlPrefix ? `${urlPrefix} ` : ''}${urlName}` : '';
+  const initialName = useGuestDisplayName();
 
   const [name, setName] = useState(initialName);
   const [isSubmitting, setIsSubmitting] = useState(false);

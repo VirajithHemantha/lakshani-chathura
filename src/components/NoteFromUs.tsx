@@ -1,13 +1,10 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { useSearchParams } from 'react-router-dom';
+import { useGuestDisplayName } from '../guest';
 import { Divider } from './Ornaments';
 
 export const NoteFromUs: React.FC = () => {
-  const [searchParams] = useSearchParams();
-  const prefix = searchParams.get('prefix');
-  const name = searchParams.get('name');
-  const guestName = name ? `${prefix ? `${prefix} ` : ''}${name}` : null;
+  const guestName = useGuestDisplayName();
 
   return (
     <section
@@ -45,7 +42,7 @@ export const NoteFromUs: React.FC = () => {
           request the honour of the presence of
         </p>
         <p className="mt-2 font-cormorant italic font-medium text-[#8C6A2F] text-2xl sm:text-3xl leading-tight">
-          {guestName ?? 'You'}
+          {guestName || 'You'}
         </p>
         <p className="mt-2 font-cormorant text-lg sm:text-xl leading-relaxed text-[#2A2A2A]">
           at the marriage of their children

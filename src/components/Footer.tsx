@@ -1,5 +1,6 @@
 import React from 'react';
 import { Divider } from './Ornaments';
+import { BRIDE_NAME, GROOM_NAME } from '../wedding';
 
 export const Footer: React.FC = () => {
   return (
@@ -10,7 +11,7 @@ export const Footer: React.FC = () => {
         <h2 className="font-script text-gold-foil text-[2.1rem] sm:text-[2.6rem] leading-[1.2] tracking-normal">
           With Love, Until Then
         </h2>
-        <p className="mt-3 font-cormorant italic text-2xl sm:text-3xl text-[#1A1A1A]">Lakshani &amp; Chathura</p>
+        <p className="mt-3 font-cormorant italic text-2xl sm:text-3xl text-[#1A1A1A]">{BRIDE_NAME} &amp; {GROOM_NAME}</p>
         <p className="mt-2 font-cinzel tracking-[0.35em] text-sm text-[#555]">21 · 01 · 2027</p>
 
         <Divider className="mt-8" />

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useSearchParams } from 'react-router-dom';
 
 const VIDEO_SRC = '/hero-intro.mp4';
 const FIRST_FRAME_SRC = '/hero-first-frame.jpg';
@@ -14,10 +13,6 @@ interface HeroContentProps {
 }
 
 export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
-  const [searchParams] = useSearchParams();
-  const prefix = searchParams.get('prefix');
-  const name = searchParams.get('name');
-
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [videoDone, setVideoDone] = useState(false);
@@ -141,20 +136,6 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.35, delayChildren: 0.4 } } }}
             >
               <h1 className="flex flex-col items-center">
-                {name && (
-                  <motion.span
-                    variants={fade}
-                    className="mb-[5cqh] flex flex-col items-center"
-                  >
-                    <span className="font-cinzel text-[#1A1A1A] uppercase tracking-[0.35em] text-[clamp(0.55rem,2.6cqw,0.8rem)]">
-                      We cordially invite
-                    </span>
-                    <span className="font-cormorant italic text-[#8C6A2F] mt-1 text-[clamp(1rem,5.5cqw,1.8rem)] leading-tight">
-                      {prefix ? `${prefix} ` : ''}{name}
-                    </span>
-                  </motion.span>
-                )}
-
                 <motion.span
                   variants={fade}
                   className="font-cinzel text-[#1A1A1A] uppercase tracking-[0.45em] text-[clamp(0.55rem,2.5cqw,0.8rem)] mb-[3cqh]"

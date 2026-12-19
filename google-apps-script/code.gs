@@ -1,89 +1,67 @@
-const SPREADSHEET_ID = '1N4vnOVFVEk4-SwT-nwgvtF_R6E02VLz3ynLcBgXY5F0';
-const SHEET_NAMES = {
-  rsvp: 'rsvp',
-};
+// Wedding RSVP -> Google Sheet (Lakshani & Chathura)
+const SPREADSHEET_ID = '143sOL35vRn_8Knlo4dZ0SFRqWYcNkSdqw8KDnxE25fA';
+const SHEET_NAME = 'rsvp';
+const TIMEZONE = 'Asia/Colombo';
+const HEADERS = ['Date & Time', 'Name', 'Status'];
 
+// Receives an RSVP from the website
 function doPost(e) {
+  const lock = LockService.getScriptLock();
   try {
-    const sheetKey = ((e && e.parameter && e.parameter.sheet) || '').toLowerCase();
-    const payloadJson = (e && e.parameter && e.parameter.payload) || '{}';
+    lock.waitLock(20000); // guests replying at the same moment wait their turn
 
-    if (!SHEET_NAMES[sheetKey]) {
-      return jsonResponse({ ok: false, error: 'Invalid sheet name. Use rsvp.' });
-    }
+    const payload = JSON.parse((e && e.parameter && e.parameter.payload) || '{}');
+    const name = cleanText(payload.name);
+    const status = cleanText(payload.status);
 
-    const payload = JSON.parse(payloadJson);
-    const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
-    const sheetName = SHEET_NAMES[sheetKey];
-    
-    // Auto-create the sheet if it doesn't exist
-    const sheet = spreadsheet.getSheetByName(sheetName) || spreadsheet.insertSheet(sheetName);
+    if (!name) throw new Error('Name is required');
+    if (status !== 'Accepts' && status !== 'Declines') throw new Error('Invalid status');
 
-    // Auto-create headers if the sheet is empty
-    ensureHeaders(sheetKey, sheet);
-    
-    // Append the new response row
-    sheet.appendRow(buildRow(sheetKey, payload));
+    const time = Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
+    getRsvpSheet().appendRow([time, name, status]);
+    SpreadsheetApp.flush();
 
-    return jsonResponse({ ok: true, sheet: sheetName });
+    return jsonResponse({ ok: true });
   } catch (error) {
-    return jsonResponse({
-      ok: false,
-      error: String(error && error.message ? error.message : error),
-    });
+    return jsonResponse({ ok: false, error: String((error && error.message) || error) });
+  } finally {
+    lock.releaseLock();
   }
 }
 
-function doGet(e) {
-  const action = ((e && e.parameter && e.parameter.action) || '').toLowerCase();
-
-  if (action === 'health') {
-    return jsonResponse({ ok: true, service: 'wedding-forms', timestamp: new Date().toISOString() });
-  }
-
-  return jsonResponse({ ok: true, message: 'Use POST with sheet=rsvp and payload=<json>' });
-}
-
-function ensureHeaders(sheetKey, sheet) {
-  // If there are already rows, we don't need to add headers
-  if (sheet.getLastRow() > 0) {
-    return;
-  }
-
-  if (sheetKey === 'rsvp') {
-    sheet.appendRow(['Timestamp', 'Name', 'Status', 'Submitted At (ISO)']);
-    
-    // Format the header row to make it bold and add a background color
-    const headerRange = sheet.getRange(1, 1, 1, 4);
-    headerRange.setFontWeight("bold");
-    headerRange.setBackground("#f3f3f3");
-    
-    // Auto-resize columns for better readability
-    sheet.autoResizeColumns(1, 4);
-    return;
+// Open the web app URL in a browser to check the connection
+function doGet() {
+  try {
+    const sheet = getRsvpSheet();
+    return jsonResponse({ ok: true, message: 'RSVP is connected', sheet: sheet.getName() });
+  } catch (error) {
+    return jsonResponse({ ok: false, error: String((error && error.message) || error) });
   }
 }
 
-function buildRow(sheetKey, payload) {
-  const now = new Date();
-
-  if (sheetKey === 'rsvp') {
-    return [
-      now,
-      sanitize(payload.name),
-      sanitize(payload.status),
-      sanitize(payload.submittedAt),
-    ];
-  }
-
-  return [now, JSON.stringify(payload)];
+// Run this once in the editor to give permission and create the "rsvp" tab
+function setup() {
+  getRsvpSheet();
 }
 
-function sanitize(value) {
-  if (value === null || value === undefined) {
-    return '';
+// Finds the "rsvp" tab, creating it with headers if needed
+function getRsvpSheet() {
+  const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = spreadsheet.getSheetByName(SHEET_NAME) || spreadsheet.insertSheet(SHEET_NAME);
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#f3e7c9');
+    sheet.setFrozenRows(1);
+    sheet.setColumnWidths(1, HEADERS.length, 200);
   }
-  return String(value).trim();
+  return sheet;
+}
+
+// Trims text and stops names like "=..." from running as a formula
+function cleanText(value) {
+  const text = String(value === null || value === undefined ? '' : value).trim().slice(0, 200);
+  return /^[=+\-@]/.test(text) ? "'" + text : text;
 }
 
 function jsonResponse(data) {
@@ -91,4 +69,3 @@ function jsonResponse(data) {
     .createTextOutput(JSON.stringify(data))
     .setMimeType(ContentService.MimeType.JSON);
 }
-
