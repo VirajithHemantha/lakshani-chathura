@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useCoupleOrder } from '../guest';
+import { CoupleName } from './CoupleName';
 
 const VIDEO_SRC = '/hero-intro.mp4';
 const FIRST_FRAME_SRC = '/hero-first-frame.jpg';
@@ -13,6 +15,7 @@ interface HeroContentProps {
 }
 
 export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
+  const [first, second] = useCoupleOrder();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [videoDone, setVideoDone] = useState(false);
@@ -147,7 +150,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
                   variants={fade}
                   className="font-names text-gold-foil leading-[1.15] tracking-[0.04em] text-[clamp(2rem,11cqw,4.2rem)]"
                 >
-                  <span className="font-cinzel">L</span>akshani
+                  <CoupleName side={first} />
                 </motion.span>
 
                 <motion.span
@@ -164,7 +167,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
                   variants={fade}
                   className="font-names text-gold-foil leading-[1.15] tracking-[0.04em] text-[clamp(2rem,11cqw,4.2rem)]"
                 >
-                  Chathura
+                  <CoupleName side={second} />
                 </motion.span>
 
                 <motion.span

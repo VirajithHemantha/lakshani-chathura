@@ -2,6 +2,11 @@
   "rewrites": [
     {
       "source": "/(.*)",
+      "has": [{ "type": "query", "key": "side", "value": "groom" }],
+      "destination": "/groom.html"
+    },
+    {
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]

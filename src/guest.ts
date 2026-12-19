@@ -10,6 +10,14 @@ export const PREFIXES = [
   { slug: 'dear', label: 'Dear' },
 ] as const;
 
+/** Whose guest it is. Groom's-side links show the groom's details first. */
+export const SIDES = [
+  { slug: 'bride', label: "Bride's Side" },
+  { slug: 'groom', label: "Groom's Side" },
+] as const;
+
+export type Side = (typeof SIDES)[number]['slug'];
+
 export type PrefixSlug = (typeof PREFIXES)[number]['slug'];
 
 const cleanName = (name: string) => name.trim().replace(/\s+/g, ' ');
@@ -29,15 +37,27 @@ const encodeName = (name: string) =>
     (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`,
   );
 
-/** {baseURL}/{guestName}, plus ?prefix= when the prefix changes the displayed name. */
-export function buildInvitationLink(baseUrl: string, prefix: PrefixSlug, guestName: string): string {
+/** {baseURL}/{guestName}, plus ?prefix= and ?side= when they differ from the plain invitation. */
+export function buildInvitationLink(
+  baseUrl: string,
+  prefix: PrefixSlug,
+  guestName: string,
+  side: Side,
+): string {
   const name = cleanName(guestName);
   const params: string[] = [];
   // These can't be a path: /admin is this site's own page, and browsers drop "." and "..".
   const asPath = !/^(admin|\.{1,2})$/i.test(name);
   if (!asPath) params.push(`name=${encodeName(name)}`);
   if (prefix !== 'dear') params.push(`prefix=${prefix}`);
+  if (side === 'groom') params.push('side=groom');
   return `${baseUrl}/${asPath ? encodeName(name) : ''}${params.length ? `?${params.join('&')}` : ''}`;
+}
+
+/** The couple in the order this link should show them; the bride is first by default. */
+export function useCoupleOrder(): readonly [Side, Side] {
+  const [searchParams] = useSearchParams();
+  return searchParams.get('side') === 'groom' ? ['groom', 'bride'] : ['bride', 'groom'];
 }
 
 /** Display name of the guest the current link is for, or '' on the plain invitation. */

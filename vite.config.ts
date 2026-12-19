@@ -32,12 +32,35 @@ function siteMetaPlugin(siteUrl: string): Plugin {
   };
 }
 
+/**
+ * Emits groom.html: index.html with the groom named first in the title and link preview.
+ * vercel.json serves it for ?side=groom links, because chat apps read these tags without running JS.
+ */
+function groomPagePlugin(): Plugin {
+  return {
+    name: 'groom-page',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      const page = bundle['index.html'];
+      if (page?.type !== 'asset') this.error('index.html was not generated');
+      const html = String(page.source);
+      const source = html
+        .replaceAll('Lakshani &amp; Chathura', 'Chathura &amp; Lakshani')
+        .replaceAll('/share-preview.jpg', '/share-preview-groom.jpg');
+      if (!source.includes('Chathura &amp; Lakshani') || !source.includes('/share-preview-groom.jpg')) {
+        this.error('Link preview tags not found in index.html');
+      }
+      this.emitFile({type: 'asset', fileName: 'groom.html', source});
+    },
+  };
+}
+
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   const siteUrl = getSiteUrl(env);
 
   return {
-    plugins: [react(), tailwindcss(), siteMetaPlugin(siteUrl)],
+    plugins: [react(), tailwindcss(), siteMetaPlugin(siteUrl), groomPagePlugin()],
     define: {
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
     },

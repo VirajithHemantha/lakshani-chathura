@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { PREFIXES, buildInvitationLink, getDisplayName, type PrefixSlug } from '../guest';
+import { PREFIXES, SIDES, buildInvitationLink, getDisplayName, type PrefixSlug, type Side } from '../guest';
 import { BRIDE_NAME, GROOM_NAME } from '../wedding';
 
 const buildMessage = (displayName: string, link: string) => `Dear ${displayName} ❤️
@@ -22,6 +22,7 @@ const copyButtonClass =
   'flex-1 py-3 px-2 border border-[#A68846] font-bold uppercase tracking-wider text-xs rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed';
 
 export const AdminPage: React.FC = () => {
+  const [side, setSide] = useState<Side>('bride');
   const [prefix, setPrefix] = useState<PrefixSlug>('mr');
   const [name, setName] = useState('');
   const [link, setLink] = useState('');
@@ -38,7 +39,7 @@ export const AdminPage: React.FC = () => {
 
   const handleGenerate = (e: React.FormEvent) => {
     e.preventDefault();
-    if (displayName) setLink(buildInvitationLink(window.location.origin, prefix, name));
+    if (displayName) setLink(buildInvitationLink(window.location.origin, prefix, name, side));
   };
 
   const copy = async (text: string, success: string) => {
@@ -57,9 +58,34 @@ export const AdminPage: React.FC = () => {
         <h1 className="text-3xl font-serif text-[#D9BC7C] mb-8 text-center">Invitation Links</h1>
 
         <form onSubmit={handleGenerate} className="space-y-6">
+          {/* Editing any field clears the link, so an outdated one can't be copied */}
+          <fieldset>
+            <legend className={labelClass}>Guest Of</legend>
+            <div className="grid grid-cols-2 gap-3">
+              {SIDES.map((s) => (
+                <label
+                  key={s.slug}
+                  className="cursor-pointer rounded-lg border border-[#A68846]/50 bg-black/50 p-3 text-center text-[#D9BC7C] transition-colors has-checked:bg-[#A68846] has-checked:font-bold has-checked:text-[#111111] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#D9BC7C]"
+                >
+                  <input
+                    type="radio"
+                    name="side"
+                    value={s.slug}
+                    checked={side === s.slug}
+                    onChange={() => { setSide(s.slug); setLink(''); }}
+                    className="sr-only"
+                  />
+                  {s.label}
+                </label>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-[#A0A0A0]">
+              The {side === 'groom' ? "groom's" : "bride's"} details will appear first in the invitation.
+            </p>
+          </fieldset>
+
           <div>
             <label htmlFor="prefix" className={labelClass}>Select Prefix</label>
-            {/* Editing either field clears the link, so an outdated one can't be copied */}
             <select
               id="prefix"
               value={prefix}
