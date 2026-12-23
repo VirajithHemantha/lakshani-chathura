@@ -19,6 +19,15 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [videoDone, setVideoDone] = useState(false);
+  // True once the video has painted real frames, so the closed-door still can go.
+  const [videoMoving, setVideoMoving] = useState(false);
+  // True only if the video could not play through; it then fades to the last frame.
+  const [videoFailed, setVideoFailed] = useState(false);
+
+  const skipVideo = () => {
+    setVideoFailed(true);
+    setVideoDone(true);
+  };
 
   // Keep the page locked on the intro until the doors have opened.
   // Always open at the top (the browser would otherwise restore the old scroll
@@ -45,10 +54,10 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
   }, [videoDone]);
 
   useEffect(() => {
-    if (!started) return;
-    const t = window.setTimeout(() => setVideoDone(true), FALLBACK_MS);
+    if (!started || videoDone) return;
+    const t = window.setTimeout(skipVideo, FALLBACK_MS);
     return () => window.clearTimeout(t);
-  }, [started]);
+  }, [started, videoDone]);
 
   const handleTap = () => {
     if (started) return;
@@ -57,9 +66,9 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
     const v = videoRef.current;
     if (v) {
       v.muted = true;
-      v.play().catch(() => setVideoDone(true));
+      v.play().catch(skipVideo);
     } else {
-      setVideoDone(true);
+      skipVideo();
     }
   };
 
@@ -79,17 +88,28 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
 
       {/* Portrait stage: full-bleed on phones, centred 9:16 card on larger screens */}
       <div className="relative w-full h-full md:w-auto md:aspect-[9/16] md:shadow-[0_30px_80px_rgba(80,60,30,0.25)] [container-type:size]">
-        {/* Last frame always sits underneath so there is never a flash */}
+        {/* Open-door still: always loaded at the bottom, seen only if the video fails */}
         <img
-          src={videoDone ? LAST_FRAME_SRC : FIRST_FRAME_SRC}
+          src={LAST_FRAME_SRC}
           alt="Ivory pearl-flower frame"
           className="absolute inset-0 w-full h-full object-cover"
           loading="eager"
           decoding="async"
         />
+        {/* Closed-door still: only until the video is moving, so it can never show again at the end */}
+        {!videoMoving && !videoDone && (
+          <img
+            src={FIRST_FRAME_SRC}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover"
+            loading="eager"
+          />
+        )}
 
+        {/* The finished video stays in place, resting on its own final frame */}
         <AnimatePresence>
-          {!videoDone && (
+          {!videoFailed && (
             <motion.video
               key="hero-video"
               ref={videoRef}
@@ -100,7 +120,10 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
               playsInline
               preload="auto"
               onEnded={() => setVideoDone(true)}
-              onError={() => setVideoDone(true)}
+              onTimeUpdate={(e) => {
+                if (e.currentTarget.currentTime > 0) setVideoMoving(true);
+              }}
+              onError={skipVideo}
               exit={{ opacity: 0, transition: { duration: 0.8 } }}
             />
           )}
