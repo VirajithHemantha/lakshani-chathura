@@ -199,12 +199,6 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
                 >
                   21 · 01 · 2027
                 </motion.span>
-                <motion.span
-                  variants={fade}
-                  className="mt-[1.2cqh] font-cormorant italic text-[#3A3A3A] tracking-[0.12em] text-[clamp(0.8rem,3.6cqw,1.15rem)]"
-                >
-                  St. Anthony's Shrine, Dalupotha
-                </motion.span>
               </h1>
             </motion.div>
           )}
